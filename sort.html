@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm Visualizer - Bubble Sort</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    #bars {
+      display: flex;
+      align-items: flex-end;
+      height: 300px;
+      gap: 3px;
+      margin: 20px;
+    }
+
+    .bar {
+      width: 20px;
+      background: cyan;
+      transition: height 0.2s, background 0.2s;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background: #3b82f6;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bubble Sort Visualizer</h1>
+  <div id="bars"></div>
+  <div>
+    <button onclick="generateArray()">Generate New Array</button>
+    <button onclick="bubbleSort()">Start Bubble Sort</button>
+  </div>
+
+  <script>
+    const barsContainer = document.getElementById("bars");
+    let array = [];
+
+    // Generate random array
+    function generateArray(size = 20) {
+      array = [];
+      barsContainer.innerHTML = "";
+      for (let i = 0; i < size; i++) {
+        const value = Math.floor(Math.random() * 200) + 20;
+        array.push(value);
+
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height = `${value}px`;
+        barsContainer.appendChild(bar);
+      }
+    }
+
+    // Bubble Sort with animation
+    async function bubbleSort() {
+      const bars = document.getElementsByClassName("bar");
+
+      for (let i = 0; i < array.length - 1; i++) {
+        for (let j = 0; j < array.length - i - 1; j++) {
+          // Highlight compared bars
+          bars[j].style.background = "red";
+          bars[j + 1].style.background = "red";
+
+          await sleep(200);
+
+          if (array[j] > array[j + 1]) {
+            // Swap values
+            [array[j], array[j + 1]] = [array[j + 1], array[j]];
+
+            bars[j].style.height = `${array[j]}px`;
+            bars[j + 1].style.height = `${array[j + 1]}px`;
+          }
+
+          // Reset colors
+          bars[j].style.background = "cyan";
+          bars[j + 1].style.background = "cyan";
+        }
+
+        // Mark last element of this pass as sorted
+        bars[array.length - i - 1].style.background = "lime";
+      }
+
+      // Mark all as sorted
+      bars[0].style.background = "lime";
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // Initial array
+    generateArray();
+  </script>
+</body>
+</html>
